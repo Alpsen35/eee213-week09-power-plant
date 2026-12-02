@@ -3,16 +3,74 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Numerical Problem - EEE213</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEE213 - Numerical Problem</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.7;
+            color: #24344d;
+            background: #f5f7fa;
+        }
+        main {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        .equation {
+            background: #eef4fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
 </head>
 <body>
+<main>
     <h1>Numerical Problem</h1>
-
-    <p>EEE213 - Machine Learning Project</p>
+    <h2>EEE213 - Machine Learning Project</h2>
 
     <h2>Project Objective</h2>
-    <p>This page will present the numerical problem assigned to the project.</p>
+    <p>
+        The objective is to predict the electrical power output
+        of a combined cycle power plant using environmental
+        operating conditions.
+    </p>
 
-    <a href="index.html">Back to Home</a>
+    <h2>Governing Model Equation</h2>
+    <p>
+        The Random Forest regression model estimates electrical
+        power output from four input variables:
+    </p>
+
+    <div class="equation">
+        PE&#770; = f<sub>RF</sub>(AT, V, AP, RH)
+    </div>
+
+    <h2>Variables and Units</h2>
+    <ul>
+        <li>PE: Electrical power output (MW)</li>
+        <li>AT: Ambient temperature (°C)</li>
+        <li>V: Exhaust vacuum (cm Hg)</li>
+        <li>AP: Ambient pressure (mbar)</li>
+        <li>RH: Relative humidity (%)</li>
+    </ul>
+
+    <h2>Model Description</h2>
+    <p>
+        The Random Forest model combines the predictions of
+        multiple decision trees to estimate the power output.
+        Its output is measured in megawatts (MW).
+    </p>
+
+    <p>
+        <a href="index.html">Back to Home</a>
+    </p>
+</main>
 </body>
 </html>
