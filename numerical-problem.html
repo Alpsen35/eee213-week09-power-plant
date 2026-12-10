@@ -2,75 +2,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EEE213 - Numerical Problem</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 850px;
-            margin: 50px auto;
-            padding: 20px;
-            line-height: 1.7;
-            color: #24344d;
-            background: #f5f7fa;
-        }
-        main {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-        }
-        .equation {
-            background: #eef4fa;
-            padding: 20px;
-            text-align: center;
-            font-size: 22px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EEE213 - RC Charging Numerical Problem</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    line-height: 1.7;
+    color: #24344d;
+    background: #f5f7fa;
+}
+h1, h2 { color: #183153; }
+section {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.equation {
+    background: #edf3fa;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    border-radius: 6px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid #ccd5df;
+    padding: 10px;
+    text-align: center;
+}
+th { background: #e8eef6; }
+.note { color: #555; font-size: 14px; }
+</style>
 </head>
 <body>
-<main>
-    <h1>Numerical Problem</h1>
-    <h2>EEE213 - Machine Learning Project</h2>
 
-    <h2>Project Objective</h2>
-    <p>
-        The objective is to predict the electrical power output
-        of a combined cycle power plant using environmental
-        operating conditions.
-    </p>
+<h1>Numerical Problem</h1>
+<h2>EEE213 - RC Charging Circuit</h2>
 
-    <h2>Governing Model Equation</h2>
-    <p>
-        The Random Forest regression model estimates electrical
-        power output from four input variables:
-    </p>
+<section>
+<h2>1. Problem Statement</h2>
+<p>
+The objective is to calculate the voltage across a capacitor
+during the charging process in a series RC circuit.
+The Explicit Euler and classical Runge-Kutta 4 (RK4)
+methods are used and compared with the exact solution.
+</p>
 
-    <div class="equation">
-        PE&#770; = f<sub>RF</sub>(AT, V, AP, RH)
-    </div>
+<h3>Circuit Parameters</h3>
+<ul>
+<li>Supply voltage: Vs = 10 V</li>
+<li>Resistance: R = 1000 Ω</li>
+<li>Capacitance: C = 1000 µF</li>
+<li>Initial capacitor voltage: Vc(0) = 0 V</li>
+<li>Final time: tf = 5 s</li>
+<li>Time constant: τ = RC = 1 s</li>
+</ul>
+<p class="note">
+These parameter values are assumptions used for this numerical example.
+</p>
+</section>
 
-    <h2>Variables and Units</h2>
-    <ul>
-        <li>PE: Electrical power output (MW)</li>
-        <li>AT: Ambient temperature (°C)</li>
-        <li>V: Exhaust vacuum (cm Hg)</li>
-        <li>AP: Ambient pressure (mbar)</li>
-        <li>RH: Relative humidity (%)</li>
-    </ul>
+<section>
+<h2>2. Mathematical Model</h2>
+<p>Applying Kirchhoff's Voltage Law:</p>
+<div class="equation">Vs = R i + Vc</div>
+<p>Using the capacitor current equation:</p>
+<div class="equation">i = C (dVc/dt)</div>
+<p>The governing differential equation is:</p>
+<div class="equation">dVc/dt = (Vs - Vc) / (RC)</div>
+<p>Initial condition:</p>
+<div class="equation">Vc(0) = 0 V</div>
+<p>The exact analytical solution is:</p>
+<div class="equation">Vc(t) = Vs [1 - exp(-t/RC)]</div>
+</section>
 
-    <h2>Model Description</h2>
-    <p>
-        The Random Forest model combines the predictions of
-        multiple decision trees to estimate the power output.
-        Its output is measured in megawatts (MW).
-    </p>
+<section>
+<h2>3. Numerical Methods</h2>
+<p><b>Explicit Euler method:</b></p>
+<div class="equation">
+Vc(n+1) = Vc(n) + h g(tn, Vc(n))
+</div>
+<p><b>Classical fourth-order Runge-Kutta method (RK4):</b></p>
+<div class="equation">
+Vc(n+1) = Vc(n) + h(k1 + 2k2 + 2k3 + k4)/6
+</div>
+<p>
+The methods were tested using step sizes of 0.1 s,
+0.05 s and 0.025 s. The final time was 5 s.
+</p>
+</section>
 
-    <p>
-        <a href="index.html">Back to Home</a>
-    </p>
-</main>
+<section>
+<h2>4. Results</h2>
+<p><b>Exact solution at t = 5 s:</b> 9.932620530009146 V</p>
+
+<table>
+<tr>
+<th>Method</th>
+<th>Step size (s)</th>
+<th>Final voltage (V)</th>
+<th>Absolute error (V)</th>
+</tr>
+<tr><td>Euler</td><td>0.100</td><td>9.9484622479</td><td>0.0158417179</td></tr>
+<tr><td>RK4</td><td>0.100</td><td>9.9326202248</td><td>3.05177 × 10⁻⁷</td></tr>
+<tr><td>Euler</td><td>0.050</td><td>9.9407947078</td><td>0.0081741778</td></tr>
+<tr><td>RK4</td><td>0.050</td><td>9.9326205117</td><td>1.82938 × 10⁻⁸</td></tr>
+<tr><td>Euler</td><td>0.025</td><td>9.9367700061</td><td>0.0041494761</td></tr>
+<tr><td>RK4</td><td>0.025</td><td>9.9326205289</td><td>1.11976 × 10⁻⁹</td></tr>
+</table>
+</section>
+
+<section>
+<h2>5. Verification</h2>
+<p>
+The numerical results were checked against the exact analytical
+solution. When the step size is halved, the Euler error decreases
+by approximately a factor of 2, while the RK4 error decreases
+by approximately a factor of 16.
+</p>
+<p>
+At h = 0.025 s, the RK4 result is 9.932620528889384 V.
+The absolute difference from the exact solution is approximately
+1.12 × 10⁻⁹ V.
+</p>
+</section>
+
+<section>
+<h2>6. Physical Interpretation</h2>
+<p>
+The capacitor charges through the resistor and its voltage
+gradually approaches the 10 V supply voltage. At t = 5 s,
+the capacitor voltage is approximately 9.93 V, meaning
+it is almost fully charged. The charging current decreases
+as the capacitor voltage approaches the supply voltage.
+</p>
+</section>
+
+<section>
+<h2>7. Model Limitation</h2>
+<p>
+The model assumes an ideal capacitor, resistor and voltage source.
+It ignores leakage current, component tolerances and parasitic
+effects. Therefore, the calculated capacitor voltage may differ
+slightly from measurements in a real circuit.
+</p>
+</section>
+
 </body>
 </html>
